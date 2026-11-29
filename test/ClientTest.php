@@ -14,7 +14,7 @@ class ClientTest extends HttpTestCase
 	public function testGetRequest()
 	{
 		$client = new Net_Http_Client();
-		$client->get(self::HOST.'/basic/get');
+		$client->get(self::host().'/basic/get');
 		$this->assertEquals(200, $client->getStatus());
 		$this->assertStringContainsString("CANHAZHTTPGET", $client->getBody());
 	}
@@ -22,7 +22,7 @@ class ClientTest extends HttpTestCase
 	public function testPostRequest()
 	{
 		$client = new Net_Http_Client();
-		$client->post(self::HOST.'/basic/post', array("greeting"=>"Hello", "from"=>"Net_Http_Client"));
+		$client->post(self::host().'/basic/post', array("greeting"=>"Hello", "from"=>"Net_Http_Client"));
 		$this->assertEquals(200, $client->getStatus());
 		$this->assertStringContainsString("Hello back", $client->getBody());
 	}
@@ -30,7 +30,7 @@ class ClientTest extends HttpTestCase
 	public function testNotFoundError()
 	{
 		$client = new Net_Http_Client();
-		$client->get(self::HOST.'/basic/errors/missing');
+		$client->get(self::host().'/basic/errors/missing');
 		$this->assertEquals(404, $client->getStatus());
 		$this->assertStringContainsString('Resource Not Found', $client->getBody());
 	}
@@ -38,7 +38,7 @@ class ClientTest extends HttpTestCase
 	public function testInternalServerError()
 	{
 		$client = new Net_Http_Client();
-		$client->get(self::HOST.'/basic/errors/crash');
+		$client->get(self::host().'/basic/errors/crash');
 		$this->assertEquals(500, $client->getStatus());
 		$this->assertStringContainsString('The Server Exploded', $client->getBody());
 	}
@@ -49,9 +49,9 @@ class ClientTest extends HttpTestCase
 		$client->failOnError();
 
 		try {
-			$client->get(self::HOST.'/basic/errors/missing');
+			$client->get(self::host().'/basic/errors/missing');
 		} catch(Net_Http_ClientError $e) {
-			$this->assertStringContainsString('HTTP/2 404', $e->getMessage());
+			$this->assertMatchesRegularExpression('#^HTTP/\\d(\\.\\d)? 404#', $e->getMessage());
 			$this->assertEquals(404, $e->getCode());
 			$this->assertEquals(404, $e->getResponse()->getStatus());
 			$this->assertStringContainsString('Resource Not Found', $e->getBody());
@@ -64,9 +64,9 @@ class ClientTest extends HttpTestCase
 		$client->failOnError();
 
 		try {
-			$client->get(self::HOST.'/basic/errors/crash');
+			$client->get(self::host().'/basic/errors/crash');
 		} catch (Net_Http_ServerError $e) {
-			$this->assertStringContainsString('HTTP/2 500', $e->getMessage());
+			$this->assertMatchesRegularExpression('#^HTTP/\\d(\\.\\d)? 500#', $e->getMessage());
 			$this->assertEquals(500, $e->getCode());
 			$this->assertEquals(500, $e->getResponse()->getStatus());
 			$this->assertStringContainsString('The Server Exploded', $e->getBody());
