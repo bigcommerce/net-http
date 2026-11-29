@@ -13,7 +13,7 @@ class RequestTest extends HttpTestCase
 {
 	public function testGetRequest()
 	{
-		$url = self::HOST.'/basic/get';
+		$url = self::host().'/basic/get';
 
 		$request = new Net_Http_Request('get', $url);
 
@@ -23,7 +23,7 @@ class RequestTest extends HttpTestCase
 
 	public function testPostRequest()
 	{
-		$url = self::HOST.'/basic/post';
+		$url = self::host().'/basic/post';
 		$vars = array("greeting"=>"Hello", "from"=>"Net_Http_Request");
 
 		$request = new Net_Http_Request('post', $url);

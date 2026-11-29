@@ -8,11 +8,18 @@
  */
 
 require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/TestServer.php';
 
 abstract class HttpTestCase extends \PHPUnit\Framework\TestCase
 {
 	/**
-	 * This is a set of URL endpoints I set up a while ago for testing generic HTTP clients
+	 * Base URL of the local test server, which serves the endpoints
+	 * defined in test/fixtures/router.php.
+	 *
+	 * @return string
 	 */
-	const HOST = 'https://conformity.sourceforge.net';
+	public static function host()
+	{
+		return TestServer::instance()->url();
+	}
 }
